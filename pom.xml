@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.1.0</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>fr.pivot.{module}</groupId>
+  <artifactId>pivot-{module}-core</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>pivot-{module}-core</name>
+  <description>PIVOT module — {Module} domain core service</description>
+
+  <properties>
+    <java.version>25</java.version>
+    <maven.compiler.release>24</maven.compiler.release>
+    <pivot-core-starter.version>0.26.0</pivot-core-starter.version>
+  </properties>
+
+  <dependencies>
+    <!-- PIVOT core library — module system, tenant, auth, db config -->
+    <dependency>
+      <groupId>fr.pivot</groupId>
+      <artifactId>pivot-core-starter</artifactId>
+      <version>${pivot-core-starter.version}</version>
+    </dependency>
+
+    <!-- Spring Boot Web -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- Tests -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <!--
+    Repository to resolve fr.pivot:pivot-core-starter from GitHub Packages.
+    Requires authentication in ~/.m2/settings.xml — see README.md.
+  -->
+  <repositories>
+    <repository>
+      <id>github-pivot-core</id>
+      <url>https://maven.pkg.github.com/PIVOT-PLATFORM/pivot-core</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
+  <distributionManagement>
+    <repository>
+      <id>github</id>
+      <name>GitHub Packages — pivot-{module}-core</name>
+      <url>https://maven.pkg.github.com/PIVOT-PLATFORM/pivot-{module}-core</url>
+    </repository>
+  </distributionManagement>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pivot-{module}-core
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:postgresql://localhost:5432/pivot}
+    username: ${DATASOURCE_USERNAME:pivot}
+    password: ${DATASOURCE_PASSWORD:pivot}
+  flyway:
+    enabled: false  # Managed by ModuleFlywayConfigurer from pivot-core-starter
